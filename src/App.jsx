@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
 import { Home, About, Skills, Education, Projects, Contact, Footer } from './components/sections';
+import Welcome from './components/Welcome';
 
 export default function Portfolio() {
   const [activeSection, setActiveSection] = useState('home');
@@ -35,6 +36,7 @@ export default function Portfolio() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white">
       {/* Modern Animated Navbar */}
+      <Welcome/>
       <Navbar activeSection={activeSection} scrollToSection={scrollToSection} />
 
       {/* Home Section */}

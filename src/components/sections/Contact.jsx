@@ -64,7 +64,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 px-4 bg-gray-950/70 relative overflow-hidden">
+    <section id="contact" className="pb-8 md:pb-16 px-4 bg-gray-950/70 relative overflow-hidden">
       {/* Background animated elements */}
       <motion.div
         className="absolute inset-0 opacity-5"
@@ -83,6 +83,31 @@ const Contact = () => {
         }}
       />
 
+      {/* Floating particles background */}
+      <motion.div className="absolute inset-0 pointer-events-none">
+        {[...Array(9)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"
+            style={{
+              left: `${10 + i * 11}%`,
+              top: `${18 + (i % 3) * 28}%`,
+            }}
+            animate={{
+              y: [-12, -22, -12],
+              opacity: [0, 1, 0],
+              scale: [0.5, 1, 0.5],
+            }}
+            transition={{
+              duration: 3.6,
+              repeat: Infinity,
+              delay: i * 0.6,
+              ease: "easeInOut"
+            }}
+          />
+        ))}
+      </motion.div>
+
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           className="text-center mb-16"
@@ -91,7 +116,7 @@ const Contact = () => {
           transition={{ duration: 0.8 }}
         >
           <motion.h2 
-            className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
             animate={{
               backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"]
             }}
@@ -183,7 +208,7 @@ const Contact = () => {
                 <motion.div
                   className={`bg-gradient-to-r ${method.color} p-4 rounded-full relative`}
                   whileHover={{
-                    backgroundImage: `linear-gradient(to right, ${method.hoverColor.replace('from-', '').replace('to-', ', ')})`
+                    scale: 1.1
                   }}
                   animate={{
                     boxShadow: [
@@ -232,9 +257,9 @@ const Contact = () => {
                 <motion.h3 
                   className="text-xl font-bold group-hover:text-white transition-colors duration-300"
                   whileHover={{
-                    backgroundImage: `linear-gradient(to right, ${method.color.replace('from-', '').replace('to-', ', ')})`,
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent"
+                    color: method.color.includes('blue') ? '#3b82f6' : 
+                           method.color.includes('green') ? '#22c55e' : 
+                           '#8b5cf6'
                   }}
                 >
                   {method.title}
@@ -262,14 +287,18 @@ const Contact = () => {
                   opacity: 0,
                   transition: { duration: 0.8 }
                 }}
-                style={{
-                  background: `radial-gradient(circle, ${
-                    method.color.includes('blue') ? 'rgba(59, 130, 246, 0.4)' : 
-                    method.color.includes('green') ? 'rgba(34, 197, 94, 0.4)' : 
-                    'rgba(147, 51, 234, 0.4)'
-                  } 0%, transparent 70%)`
-                }}
-              />
+              >
+                <div
+                  className="w-full h-full rounded-2xl"
+                  style={{
+                    background: method.color.includes('blue') 
+                      ? 'radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, transparent 70%)'
+                      : method.color.includes('green') 
+                      ? 'radial-gradient(circle, rgba(34, 197, 94, 0.4) 0%, transparent 70%)'
+                      : 'radial-gradient(circle, rgba(147, 51, 234, 0.4) 0%, transparent 70%)'
+                  }}
+                />
+              </motion.div>
 
               {/* Send icon animation on hover */}
               <motion.div

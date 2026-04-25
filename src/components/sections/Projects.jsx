@@ -8,7 +8,7 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
       name: "Movie Master App",
       image: "https://i.ibb.co.com/hJW0yXNB/movie2.png",
       description: "A movie discovery and tracking app with search, watchlist, and user reviews features.",
-      techStack: ["React", "TMDB API", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
+      techStack: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
       liveLink: "https://movie-master-216f7.web.app/",
       githubLink: "https://github.com/sajid4807/movie-master-client",
       challenges: "Handling API requests efficiently, managing user watchlists, and implementing responsive design.",
@@ -26,7 +26,7 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
       githubLink: "https://github.com/sajid4807/Public-Infrastructure-Issue",
       challenges: "Implementing real-time notifications, user authentication, and role-based access control for admins and citizens.",
       improvements: "Add map-based issue tracking, AI-based issue prioritization, and analytics dashboard for local authorities.",
-      category: "Web App",
+      category: "Full Stack",
       color: "from-green-500 to-emerald-500"
     },
     {
@@ -95,10 +95,35 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
   };
 
   return (
-    <section id="projects" className="py-20 px-4 bg-gray-950/70">
-      <div className="max-w-7xl mx-auto">
+    <section id="projects" className="py-8 md:py-16 px-4 bg-gray-950/70 relative overflow-hidden">
+      {/* Floating particles background */}
+      <motion.div className="absolute inset-0 pointer-events-none">
+        {[...Array(10)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"
+            style={{
+              left: `${8 + i * 10}%`,
+              top: `${15 + (i % 4) * 20}%`,
+            }}
+            animate={{
+              y: [-8, -18, -8],
+              opacity: [0, 1, 0],
+              scale: [0.5, 1, 0.5],
+            }}
+            transition={{
+              duration: 3.8,
+              repeat: Infinity,
+              delay: i * 0.5,
+              ease: "easeInOut"
+            }}
+          />
+        ))}
+      </motion.div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
         <motion.h2 
-          className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
+          className="text-4xl md:text-5xl font-bold text-center mb-8 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -131,18 +156,24 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
 
               {/* Back button */}
               <motion.button
-                onClick={() => setSelectedProject(null)}
-                className="mb-6 text-purple-400 hover:text-purple-300 flex items-center gap-2 group"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  console.log('Back to Projects clicked');
+                  setSelectedProject(null);
+                }}
+                className="mb-6 text-purple-400 hover:text-purple-300 flex items-center gap-2 group cursor-pointer relative z-20 bg-gray-800/50 px-4 py-2 rounded-lg border border-purple-500/30 hover:border-purple-500/60 transition-all"
                 whileHover={{ x: -5 }}
                 whileTap={{ scale: 0.95 }}
               >
                 <motion.span
                   animate={{ x: [-2, 2, -2] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
+                  className="text-lg"
                 >
                   ←
                 </motion.span>
-                <span className="group-hover:underline">Back to Projects</span>
+                <span className="font-medium">Back to Projects</span>
               </motion.button>
               
               {/* Project image */}
@@ -185,7 +216,7 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
                   transition={{ delay: 0.4 }}
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <Code className={`bg-gradient-to-r ${selectedProject.color} bg-clip-text text-transparent`} size={24} />
+                    {/* <Code className={`bg-gradient-to-r ${selectedProject.color} bg-clip-text text-transparent`} size={24} /> */}
                     <h4 className="text-xl font-bold text-purple-400">Technology Stack:</h4>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -211,7 +242,7 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
                   transition={{ delay: 0.6 }}
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <Target className={`bg-gradient-to-r ${selectedProject.color} bg-clip-text text-transparent`} size={24} />
+                    {/* <Target className={`bg-gradient-to-r ${selectedProject.color} bg-clip-text text-transparent`} size={24} /> */}
                     <h4 className="text-xl font-bold text-purple-400">Description:</h4>
                   </div>
                   <p className="text-gray-300 leading-relaxed">{selectedProject.description}</p>
@@ -224,7 +255,7 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
                   transition={{ delay: 0.7 }}
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <Zap className={`bg-gradient-to-r ${selectedProject.color} bg-clip-text text-transparent`} size={24} />
+                    {/* <Zap className={`bg-gradient-to-r ${selectedProject.color} bg-clip-text text-transparent`} size={24} /> */}
                     <h4 className="text-xl font-bold text-purple-400">Challenges Faced:</h4>
                   </div>
                   <p className="text-gray-300 leading-relaxed">{selectedProject.challenges}</p>
@@ -242,39 +273,62 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
 
                 {/* Action buttons */}
                 <motion.div 
-                  className="flex flex-col sm:flex-row gap-4 pt-6"
+                  className="flex flex-col sm:flex-row gap-4 pt-6 relative z-30"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.9 }}
                 >
-                  <motion.a
-                    href={selectedProject.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-3 rounded-full flex items-center justify-center gap-2 font-medium"
+                  <motion.div
+                    className="relative"
                     whileHover={{ 
                       scale: 1.05,
                       boxShadow: "0 10px 30px rgba(147, 51, 234, 0.4)"
                     }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <ExternalLink size={20} />
-                    Live Demo
-                  </motion.a>
-                  <motion.a
-                    href={selectedProject.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-gray-800 px-6 py-3 rounded-full hover:bg-gray-700 transition-colors flex items-center justify-center gap-2 font-medium"
+                    <a
+                      href={selectedProject.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => {
+                        console.log('Live Demo clicked:', selectedProject.liveLink);
+                        // Ensure the link opens
+                        if (!e.defaultPrevented) {
+                          window.open(selectedProject.liveLink, '_blank', 'noopener,noreferrer');
+                        }
+                      }}
+                      className="bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-3 rounded-full flex items-center justify-center gap-2 font-medium cursor-pointer hover:from-purple-500 hover:to-pink-500 transition-all text-white no-underline block"
+                    >
+                      <ExternalLink size={20} />
+                      Live Demo
+                    </a>
+                  </motion.div>
+                  
+                  <motion.div
+                    className="relative"
                     whileHover={{ 
                       scale: 1.05,
                       boxShadow: "0 10px 30px rgba(0, 0, 0, 0.3)"
                     }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <Github size={20} />
-                    GitHub Repo
-                  </motion.a>
+                    <a
+                      href={selectedProject.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => {
+                        console.log('GitHub clicked:', selectedProject.githubLink);
+                        // Ensure the link opens
+                        if (!e.defaultPrevented) {
+                          window.open(selectedProject.githubLink, '_blank', 'noopener,noreferrer');
+                        }
+                      }}
+                      className="bg-gray-800 px-6 py-3 rounded-full hover:bg-gray-700 transition-colors flex items-center justify-center gap-2 font-medium cursor-pointer text-white no-underline block"
+                    >
+                      <Github size={20} />
+                      GitHub Repo
+                    </a>
+                  </motion.div>
                 </motion.div>
               </div>
             </motion.div>
@@ -369,8 +423,13 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
                     </motion.div>
 
                     <motion.button
-                      onClick={() => setSelectedProject(project)}
-                      className={`w-full bg-gradient-to-r ${project.color} px-4 py-3 rounded-lg transition-all flex items-center justify-center gap-2 font-medium group/btn`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('View Details clicked for project:', project.name);
+                        setSelectedProject(project);
+                      }}
+                      className={`w-full bg-gradient-to-r ${project.color} px-4 py-3 rounded-lg transition-all cursor-pointer flex items-center justify-center gap-2 font-medium group/btn relative z-10`}
                       whileHover={{ 
                         boxShadow: "0 10px 30px rgba(147, 51, 234, 0.4)"
                       }}
@@ -395,14 +454,18 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
                       opacity: 0,
                       transition: { duration: 0.6 }
                     }}
-                    style={{
-                      background: `radial-gradient(circle, ${
-                        project.color.includes('blue') ? 'rgba(59, 130, 246, 0.3)' : 
-                        project.color.includes('green') ? 'rgba(34, 197, 94, 0.3)' : 
-                        'rgba(249, 115, 22, 0.3)'
-                      } 0%, transparent 70%)`
-                    }}
-                  />
+                  >
+                    <div
+                      className="w-full h-full rounded-2xl"
+                      style={{
+                        background: project.color.includes('blue') 
+                          ? 'radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%)'
+                          : project.color.includes('green') 
+                          ? 'radial-gradient(circle, rgba(34, 197, 94, 0.3) 0%, transparent 70%)'
+                          : 'radial-gradient(circle, rgba(249, 115, 22, 0.3) 0%, transparent 70%)'
+                      }}
+                    />
+                  </motion.div>
                 </motion.div>
               ))}
             </motion.div>
@@ -412,13 +475,13 @@ const Projects = ({ selectedProject, setSelectedProject }) => {
         {/* Decorative elements */}
         {!selectedProject && (
           <motion.div
-            className="flex justify-center mt-16"
+            className="flex justify-center mt-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.5 }}
           >
             <motion.div
-              className="text-center space-y-4"
+              className="text-center space-y-2"
               whileHover={{ scale: 1.05 }}
             >
               <motion.p 
