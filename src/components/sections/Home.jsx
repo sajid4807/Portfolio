@@ -1,10 +1,36 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Facebook, Twitter, Download } from 'lucide-react';
+import { Github, Linkedin, Facebook, Download } from 'lucide-react';
+import myImage from '../../assets/sajid.jpg';
 
 const Home = ({ scrollToSection }) => {
   return (
-    <section id="home" className="bg-gray-950/70 flex items-center justify-center px-4 pt-24 pb-8 md:pt-28 md:pb-16">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <section id="home" className="bg-gray-950/70 flex items-center justify-center px-4 pt-24 pb-12 relative overflow-hidden">
+      {/* Floating particles background */}
+      <motion.div className="absolute inset-0 pointer-events-none">
+        {[...Array(12)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"
+            style={{
+              left: `${10 + i * 8}%`,
+              top: `${20 + (i % 3) * 30}%`,
+            }}
+            animate={{
+              y: [-15, -25, -15],
+              opacity: [0, 1, 0],
+              scale: [0.5, 1, 0.5],
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              delay: i * 0.4,
+              ease: "easeInOut"
+            }}
+          />
+        ))}
+      </motion.div>
+
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
 
         {/* Left Content */}
         <motion.div 
@@ -60,25 +86,36 @@ const Home = ({ scrollToSection }) => {
             transition={{ duration: 0.8, delay: 1.3 }}
           >
             {/* Download Resume Button */}
-            <motion.button 
-              className="bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-3 rounded-full flex items-center gap-2 font-medium"
-              whileHover={{ 
-                scale: 1.05,
-                boxShadow: "0 10px 30px rgba(147, 51, 234, 0.4)"
-              }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 17 }}
-            >
-              <Download size={20} />
-              Download Resume
-            </motion.button>
+            <motion.a
+  href="/resume/Md-Sajid-Hossen.pdf"
+  download
+  target="_blank"
+  rel="noopener noreferrer"
+  className="touch-manipulation"
+>
+  <motion.div
+    className="bg-gradient-to-r from-purple-600 to-pink-600 
+               px-6 py-3 rounded-full flex items-center gap-2 
+               font-medium text-white cursor-pointer"
+    whileHover={{ 
+      scale: 1.05,
+      boxShadow: "0 10px 30px rgba(147, 51, 234, 0.4)"
+    }}
+    whileTap={{ scale: 0.95 }}
+    transition={{ type: "spring", stiffness: 400, damping: 17 }}
+  >
+    <Download size={20} />
+    Download Resume
+  </motion.div>
+</motion.a>
+
             
             {/* Social Links */}
             <div className="flex gap-3">
               {[
                 { icon: Github, href: "https://github.com/sajid4807", color: "from-gray-600 to-gray-800", hoverColor: "from-gray-500 to-gray-700", name: "GitHub" },
                 { icon: Linkedin, href: "https://www.linkedin.com/in/sajid-hossen", color: "from-blue-600 to-blue-800", hoverColor: "from-blue-500 to-blue-700", name: "LinkedIn" },
-                { icon: Twitter, href: "https://twitter.com", color: "from-sky-500 to-sky-700", hoverColor: "from-sky-400 to-sky-600", name: "Twitter" },
+                // { icon: Twitter, href: "#", disabled: true, color: "from-sky-500 to-sky-700", hoverColor: "from-sky-400 to-sky-600", name: "Twitter" },
                 { icon: Facebook, href: "https://www.facebook.com/md.sajid.516286#", color: "from-blue-700 to-blue-900", hoverColor: "from-blue-600 to-blue-800", name: "Facebook" }
               ].map((social, index) => (
                 <motion.a
@@ -175,7 +212,7 @@ const Home = ({ scrollToSection }) => {
 
             {/* Profile Image */}
             <motion.img
-              src="https://i.ibb.co.com/pvCW8KjS/Screenshot-20250527-232949-Gallery.jpg"
+              src={myImage}
               alt="Profile"
               className="relative w-64 h-64 md:w-80 md:h-80 rounded-full object-cover border-4 border-purple-500 shadow-2xl z-10"
               whileHover={{ 

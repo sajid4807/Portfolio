@@ -13,13 +13,53 @@ html.lenis, html.lenis body {
   overscroll-behavior: contain;
 }
 
-/* Custom scrollbar for better visual feedback */
+/* Ensure proper initial scroll position */
+html, body {
+  scroll-behavior: auto !important;
+  overflow-x: hidden;
+}
+
+/* Dark mode only */
+body {
+  background: linear-gradient(to bottom right, #000000, #111827, #000000);
+  color: #ffffff;
+}
+
+/* Section backgrounds */
+.section-bg {
+  background: rgba(17, 24, 39, 0.7);
+}
+
+/* Card backgrounds */
+.card-bg {
+  background: rgba(17, 24, 39, 0.7);
+  border-color: rgba(147, 51, 234, 0.2);
+}
+
+.card-bg:hover {
+  border-color: rgba(147, 51, 234, 0.5);
+}
+
+/* Text colors */
+.text-primary {
+  color: #ffffff;
+}
+
+.text-secondary {
+  color: #d1d5db;
+}
+
+.text-muted {
+  color: #9ca3af;
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.3);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -34,4 +74,45 @@ html.lenis, html.lenis body {
 /* Ensure smooth transitions */
 * {
   scroll-behavior: auto !important;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Welcome screen styles */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}
+
+/* Footer styles */
+.footer-bg {
+  background: #000000;
+  border-color: rgba(147, 51, 234, 0.2);
+}
+
+/* Navbar styles */
+.navbar-bg {
+  background: rgba(17, 24, 39, 0.7);
+  border-color: rgba(147, 51, 234, 0.2);
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%);
+}
+
+/* Skill bars */
+.skill-bar-bg {
+  background: #374151;
 }

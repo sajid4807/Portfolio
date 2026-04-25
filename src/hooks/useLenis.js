@@ -3,6 +3,9 @@ import Lenis from 'lenis';
 
 export const useLenis = () => {
   useEffect(() => {
+    // Force scroll to top before initializing Lenis
+    window.scrollTo(0, 0);
+    
     // Initialize Lenis
     const lenis = new Lenis({
       duration: 1.2,
@@ -18,6 +21,9 @@ export const useLenis = () => {
 
     // Make Lenis globally available
     window.lenis = lenis;
+
+    // Ensure we start at the top
+    lenis.scrollTo(0, { immediate: true });
 
     // Animation frame function
     function raf(time) {

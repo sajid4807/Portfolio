@@ -1,20 +1,46 @@
 import { motion } from "framer-motion";
+import myImage2 from '../../assets/sajid.jpg';
 
 const About = () => {
   return (
     <section
       id="about"
-      className="px-4 bg-gray-950/70"
+      className="px-4 bg-gray-950/70 relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+      {/* Floating particles background */}
+      <motion.div className="absolute inset-0 pointer-events-none">
+        {[...Array(10)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"
+            style={{
+              left: `${15 + i * 9}%`,
+              top: `${25 + (i % 2) * 35}%`,
+            }}
+            animate={{
+              y: [-12, -22, -12],
+              opacity: [0, 1, 0],
+              scale: [0.5, 1, 0.5],
+            }}
+            transition={{
+              duration: 3.5,
+              repeat: Infinity,
+              delay: i * 0.6,
+              ease: "easeInOut"
+            }}
+          />
+        ))}
+      </motion.div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-8 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
           About Me
         </h2>
 
         <div className="grid md:grid-cols-[1fr_2fr] gap-12 items-center">
           {/* Profile Image - Left Side */}
           <motion.div
-            className="flex justify-center"
+            className="hidden md:flex justify-center"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.3 }}
@@ -32,7 +58,7 @@ const About = () => {
               />
               {/* Profile Image */}
               <motion.img
-                src="https://i.ibb.co.com/pvCW8KjS/Screenshot-20250527-232949-Gallery.jpg"
+                src={myImage2}
                 alt="About Me"
                 className="relative w-80 h-80 rounded-2xl object-cover border-4 border-purple-500/30 shadow-2xl"
                 whileHover={{
